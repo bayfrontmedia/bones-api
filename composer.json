@@ -27,18 +27,19 @@
     "preferred-install": "dist"
   },
   "require": {
-    "php": "^8.0",
+    "php": "^8.4",
     "ext-pdo": "*",
-    "bayfrontmedia/bones": "^5.3",
-    "bayfrontmedia/bones-service-api": "^1.1",
-    "bayfrontmedia/bones-service-orm": "^1.0",
-    "bayfrontmedia/bones-service-rbac": "^1.1",
-    "bayfrontmedia/leaky-bucket": "^2.2",
+    "bayfrontmedia/bones": "dev-v6-dev as 6.0",
+    "bayfrontmedia/bones-service-api": "dev-v2-dev as 2.0",
+    "bayfrontmedia/bones-service-orm": "dev-v2-dev as 2.0",
+    "bayfrontmedia/bones-service-rbac": "dev-v2-dev as 2.0",
+    "bayfrontmedia/leaky-bucket": "^2.3",
     "bayfrontmedia/monolog-pdo": "^1.1.",
     "bayfrontmedia/multi-logger": "^1.2",
     "bayfrontmedia/php-http-response": "^2.0",
-    "bayfrontmedia/php-string-helpers": "^2.2",
-    "bayfrontmedia/php-validator": "^4.0"
+    "bayfrontmedia/php-string-helpers": "^2.3",
+    "bayfrontmedia/php-validator": "^4.1",
+    "bayfrontmedia/simple-pdo": "dev-v6-dev as 6.0"
   },
   "require-dev": {
   },
@@ -46,5 +47,42 @@
     "psr-4": {
       "App\\": "app/"
     }
-  }
+  },
+  "repositories": [
+    {
+      "type": "path",
+      "url": "/Users/john/Documents/dev/github/bayfrontmedia/bones",
+      "options": {
+        "symlink": true
+      }
+    },
+    {
+      "type": "path",
+      "url": "/Users/john/Documents/dev/github/bayfrontmedia/bones-service-api",
+      "options": {
+        "symlink": true
+      }
+    },
+    {
+      "type": "path",
+      "url": "/Users/john/Documents/dev/github/bayfrontmedia/bones-service-orm",
+      "options": {
+        "symlink": true
+      }
+    },
+    {
+      "type": "path",
+      "url": "/Users/john/Documents/dev/github/bayfrontmedia/bones-service-rbac",
+      "options": {
+        "symlink": true
+      }
+    },
+    {
+      "type": "path",
+      "url": "/Users/john/Documents/dev/github/bayfrontmedia/simple-pdo",
+      "options": {
+        "symlink": true
+      }
+    }
+  ]
 }
