@@ -22,13 +22,15 @@ use Throwable;
 class SystemLogEvents extends EventSubscriber implements EventSubscriberInterface
 {
 
+    protected Request $request;
     protected Log $log;
 
     /**
      * The container will resolve any dependencies.
      */
-    public function __construct(Log $log)
+    public function __construct(Request $request, Log $log)
     {
+        $this->request = $request;
         $this->log = $log;
     }
 
@@ -110,11 +112,11 @@ class SystemLogEvents extends EventSubscriber implements EventSubscriberInterfac
 
             $logger->pushProcessor(function ($record) {
 
-                $record['extra']['request']['method'] = Request::getMethod();
-                $record['extra']['request']['path'] = Request::getRequest(Request::PART_PATH);
-                $record['extra']['request']['query'] = Request::getRequest(Request::PART_QUERY_STRING);
-                $record['extra']['request']['ip'] = Request::getIp();
-                $record['extra']['request']['user_agent'] = Request::getUserAgent();
+                $record['extra']['request']['method'] = $this->request->getMethod();
+                $record['extra']['request']['path'] = $this->request->getRequestPart($this->request::PART_PATH);
+                $record['extra']['request']['query'] = $this->request->getRequestPart($this->request::PART_QUERY_STRING);
+                $record['extra']['request']['ip'] = $this->request->getIp();
+                $record['extra']['request']['user_agent'] = $this->request->getUserAgent();
 
                 return $record;
 
