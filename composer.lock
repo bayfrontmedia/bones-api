@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b84974ed5a92a3caee0ff5d61abb4ccd",
+    "content-hash": "4e035af7ab55251d2c55169b33415e6e",
     "packages": [
         {
             "name": "bayfrontmedia/array-schema",
@@ -63,19 +63,19 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/john/Documents/dev/github/bayfrontmedia/bones",
-                "reference": "e175bc0d92a9d587f3b5861dc44c8b21b79c3e5a"
+                "reference": "845d4ad30c4474aec34b168cff4bf44df189832a"
             },
             "require": {
-                "bayfrontmedia/container": "^3.0",
+                "bayfrontmedia/container": "^4.0",
                 "bayfrontmedia/cron-scheduler": "^2.0",
                 "bayfrontmedia/encryptor": "^2.0",
                 "bayfrontmedia/php-array-helpers": "^2.2",
-                "bayfrontmedia/php-hooks": "^2.0",
+                "bayfrontmedia/php-hooks": "^3.0",
                 "bayfrontmedia/php-http-request": "^v4.0",
                 "bayfrontmedia/php-http-response": "^2.0",
                 "bayfrontmedia/php-time-helpers": "^2.3",
-                "bayfrontmedia/route-it": "dev-v4-dev as 4.0",
-                "bayfrontmedia/simple-pdo": "dev-v6-dev as 6.0",
+                "bayfrontmedia/route-it": "^4.0",
+                "bayfrontmedia/simple-pdo": "^6.0",
                 "bayfrontmedia/veil": "^2.2",
                 "ext-json": "*",
                 "filp/whoops": "^2.19",
@@ -121,7 +121,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/john/Documents/dev/github/bayfrontmedia/bones-service-api",
-                "reference": "f91d703e3a3b55f67f8ca5f20b5359bcbf4be91d"
+                "reference": "9342ad3ebd92fc15673539ed02b81822d5288057"
             },
             "require": {
                 "bayfrontmedia/array-schema": "^2.1",
@@ -135,8 +135,8 @@
                 "bayfrontmedia/php-sanitize": "^2.1",
                 "bayfrontmedia/php-string-helpers": "^2.3",
                 "bayfrontmedia/php-validator": "^4.1",
-                "bayfrontmedia/route-it": "dev-v4-dev as 4.0",
-                "bayfrontmedia/simple-pdo": "dev-v6-dev as 6.0",
+                "bayfrontmedia/route-it": "^4.0",
+                "bayfrontmedia/simple-pdo": "^6.0",
                 "php": "^8.4"
             },
             "type": "library",
@@ -186,7 +186,8 @@
                 "bayfrontmedia/php-sanitize": "^2.1",
                 "bayfrontmedia/php-string-helpers": "^2.3",
                 "bayfrontmedia/php-validator": "^4.1",
-                "bayfrontmedia/simple-pdo": "dev-v6-dev as 6.0",
+                "bayfrontmedia/simple-pdo": "^6.0",
+                "ext-pdo": "*",
                 "php": "^8.4"
             },
             "require-dev": {
@@ -243,7 +244,7 @@
             "dist": {
                 "type": "path",
                 "url": "/Users/john/Documents/dev/github/bayfrontmedia/bones-service-rbac",
-                "reference": "c05475935afbc25f34896a3112265767dc9a903b"
+                "reference": "3e9b59e7266140ec8cf49f57e51b8592088d44be"
             },
             "require": {
                 "bayfrontmedia/bones": "dev-v6-dev as 6.0",
@@ -253,9 +254,9 @@
                 "bayfrontmedia/php-string-helpers": "^2.3",
                 "bayfrontmedia/php-time-helpers": "^2.3",
                 "bayfrontmedia/php-validator": "^4.1",
-                "bayfrontmedia/route-it": "dev-v4-dev as 4.0",
-                "bayfrontmedia/simple-pdo": "dev-v6-dev as 6.0",
-                "php": ">=8.4"
+                "bayfrontmedia/route-it": "^4.0",
+                "bayfrontmedia/simple-pdo": "^6.0",
+                "php": "^8.4"
             },
             "type": "library",
             "autoload": {
@@ -293,21 +294,25 @@
         },
         {
             "name": "bayfrontmedia/container",
-            "version": "v3.0.2",
+            "version": "v4.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bayfrontmedia/container.git",
-                "reference": "e5db8960224157190dbcc11a65045f374a0fd680"
+                "reference": "30635ecd25e4e285361a56b732fb938af39a5991"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bayfrontmedia/container/zipball/e5db8960224157190dbcc11a65045f374a0fd680",
-                "reference": "e5db8960224157190dbcc11a65045f374a0fd680",
+                "url": "https://api.github.com/repos/bayfrontmedia/container/zipball/30635ecd25e4e285361a56b732fb938af39a5991",
+                "reference": "30635ecd25e4e285361a56b732fb938af39a5991",
                 "shasum": ""
             },
             "require": {
-                "php": "^8.0",
+                "php": "^8.4",
                 "psr/container": "^2.0"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^2.0",
+                "phpunit/phpunit": "^12.5 || ^13.5"
             },
             "type": "library",
             "autoload": {
@@ -338,10 +343,10 @@
             ],
             "support": {
                 "issues": "https://github.com/bayfrontmedia/container/issues",
-                "source": "https://github.com/bayfrontmedia/container/tree/v3.0.2"
+                "source": "https://github.com/bayfrontmedia/container/tree/v4.0.0"
             },
-            "time": "2026-08-04T15:46:46+00:00",
-            "published-time": "2026-08-04T15:47:51+00:00"
+            "time": "2026-12-06T18:26:49+00:00",
+            "published-time": "2026-12-06T18:27:16+00:00"
         },
         {
             "name": "bayfrontmedia/cron-scheduler",
@@ -659,21 +664,24 @@
         },
         {
             "name": "bayfrontmedia/php-hooks",
-            "version": "v2.0.1",
+            "version": "v3.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bayfrontmedia/php-hooks.git",
-                "reference": "59aa54681316f6b52c2cd9713132bf47a29520ea"
+                "reference": "95ffd2236e77645b235988affa08a3c28d983c9c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bayfrontmedia/php-hooks/zipball/59aa54681316f6b52c2cd9713132bf47a29520ea",
-                "reference": "59aa54681316f6b52c2cd9713132bf47a29520ea",
+                "url": "https://api.github.com/repos/bayfrontmedia/php-hooks/zipball/95ffd2236e77645b235988affa08a3c28d983c9c",
+                "reference": "95ffd2236e77645b235988affa08a3c28d983c9c",
                 "shasum": ""
             },
             "require": {
-                "bayfrontmedia/php-array-helpers": "^2.0",
-                "php": "^8.0"
+                "php": "^8.4"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^2.0",
+                "phpunit/phpunit": "^12.5 || ^13.5"
             },
             "type": "library",
             "autoload": {
@@ -703,23 +711,23 @@
             ],
             "support": {
                 "issues": "https://github.com/bayfrontmedia/php-hooks/issues",
-                "source": "https://github.com/bayfrontmedia/php-hooks/tree/v2.0.1"
+                "source": "https://github.com/bayfrontmedia/php-hooks/tree/v3.0.1"
             },
-            "time": "2024-12-23T20:11:06+00:00",
-            "published-time": "2024-12-23T20:11:41+00:00"
+            "time": "2026-12-06T11:24:55+00:00",
+            "published-time": "2026-12-06T11:25:25+00:00"
         },
         {
             "name": "bayfrontmedia/php-http-request",
-            "version": "v4.0.0",
+            "version": "v4.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/bayfrontmedia/php-http-request.git",
-                "reference": "2a821008415b8429e36604bbdaf82a545bdba1f6"
+                "reference": "938c71fba8c55c332ef7ec4b0459c233180b46a1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/bayfrontmedia/php-http-request/zipball/2a821008415b8429e36604bbdaf82a545bdba1f6",
-                "reference": "2a821008415b8429e36604bbdaf82a545bdba1f6",
+                "url": "https://api.github.com/repos/bayfrontmedia/php-http-request/zipball/938c71fba8c55c332ef7ec4b0459c233180b46a1",
+                "reference": "938c71fba8c55c332ef7ec4b0459c233180b46a1",
                 "shasum": ""
             },
             "require": {
@@ -728,7 +736,7 @@
             },
             "require-dev": {
                 "phpstan/phpstan": "^2.0",
-                "phpunit/phpunit": "^12.0"
+                "phpunit/phpunit": "^12.5 || ^13.5"
             },
             "type": "library",
             "autoload": {
@@ -769,10 +777,10 @@
             ],
             "support": {
                 "issues": "https://github.com/bayfrontmedia/php-http-request/issues",
-                "source": "https://github.com/bayfrontmedia/php-http-request/tree/v4.0.0"
+                "source": "https://github.com/bayfrontmedia/php-http-request/tree/v4.0.1"
             },
-            "time": "2026-12-05T19:13:43+00:00",
-            "published-time": "2026-12-05T19:14:11+00:00"
+            "time": "2026-12-06T11:29:14+00:00",
+            "published-time": "2026-12-06T11:29:40+00:00"
         },
         {
             "name": "bayfrontmedia/php-http-response",
@@ -1091,18 +1099,27 @@
         },
         {
             "name": "bayfrontmedia/route-it",
-            "version": "dev-v4-dev",
+            "version": "v4.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/bayfrontmedia/route-it.git",
+                "reference": "d932ac999d36b05b1c95123b4e6137adcad9f5c7"
+            },
             "dist": {
-                "type": "path",
-                "url": "/Users/john/Documents/dev/github/bayfrontmedia/route-it",
-                "reference": "6dfb75d9bb4f5ff586e120321c5635259f906fc9"
+                "type": "zip",
+                "url": "https://api.github.com/repos/bayfrontmedia/route-it/zipball/d932ac999d36b05b1c95123b4e6137adcad9f5c7",
+                "reference": "d932ac999d36b05b1c95123b4e6137adcad9f5c7",
+                "shasum": ""
             },
             "require": {
-                "bayfrontmedia/php-array-helpers": "^2.2",
                 "bayfrontmedia/php-http-request": "^4.0",
                 "bayfrontmedia/php-http-response": "^2.0",
                 "ext-ctype": "*",
                 "php": "^8.4"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^2.0",
+                "phpunit/phpunit": "^12.5 || ^13.5"
             },
             "type": "library",
             "autoload": {
@@ -1110,6 +1127,7 @@
                     "Bayfront\\RouteIt\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -1131,28 +1149,35 @@
                 "router"
             ],
             "support": {
-                "issues": "https://github.com/bayfrontmedia/route-it/issues"
+                "issues": "https://github.com/bayfrontmedia/route-it/issues",
+                "source": "https://github.com/bayfrontmedia/route-it/tree/v4.0.0"
             },
-            "transport-options": {
-                "symlink": true,
-                "relative": false
-            }
+            "time": "2026-12-06T22:19:43+00:00",
+            "published-time": "2026-12-06T22:20:22+00:00"
         },
         {
             "name": "bayfrontmedia/simple-pdo",
-            "version": "dev-v6-dev",
+            "version": "v6.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/bayfrontmedia/simple-pdo.git",
+                "reference": "3526564e783744aa8d5f4fa308a7c092bc879b36"
+            },
             "dist": {
-                "type": "path",
-                "url": "/Users/john/Documents/dev/github/bayfrontmedia/simple-pdo",
-                "reference": "334b995d609d4be5dff2c1dae93d966115bea125"
+                "type": "zip",
+                "url": "https://api.github.com/repos/bayfrontmedia/simple-pdo/zipball/3526564e783744aa8d5f4fa308a7c092bc879b36",
+                "reference": "3526564e783744aa8d5f4fa308a7c092bc879b36",
+                "shasum": ""
             },
             "require": {
                 "ext-pdo": "*",
+                "ext-pdo_mysql": "*",
                 "php": "^8.4"
             },
             "require-dev": {
                 "ext-pdo_sqlite": "*",
-                "phpunit/phpunit": "^12.0"
+                "phpstan/phpstan": "^2.0",
+                "phpunit/phpunit": "^12.5 || ^13.5"
             },
             "type": "library",
             "autoload": {
@@ -1160,16 +1185,7 @@
                     "Bayfront\\SimplePdo\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "Bayfront\\SimplePdo\\Tests\\": "tests/"
-                }
-            },
-            "scripts": {
-                "test": [
-                    "phpunit"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "MIT"
             ],
@@ -1180,7 +1196,7 @@
                     "homepage": "https://www.bayfrontmedia.com"
                 }
             ],
-            "description": "A simple and secure database abstraction layer which utilizes the PDO interface and supports working with multiple databases.",
+            "description": "A simple and secure MySQL database abstraction layer which utilizes the PDO interface and supports working with multiple databases.",
             "homepage": "https://github.com/bayfrontmedia/simple-pdo",
             "keywords": [
                 "database",
@@ -1190,12 +1206,11 @@
                 "sql"
             ],
             "support": {
-                "issues": "https://github.com/bayfrontmedia/simple-pdo/issues"
+                "issues": "https://github.com/bayfrontmedia/simple-pdo/issues",
+                "source": "https://github.com/bayfrontmedia/simple-pdo/tree/v6.0.0"
             },
-            "transport-options": {
-                "symlink": true,
-                "relative": false
-            }
+            "time": "2026-12-07T02:16:00+00:00",
+            "published-time": "2026-12-07T02:16:29+00:00"
         },
         {
             "name": "bayfrontmedia/veil",
@@ -3002,18 +3017,6 @@
             "version": "dev-v2-dev",
             "alias": "2.0",
             "alias_normalized": "2.0.0.0"
-        },
-        {
-            "package": "bayfrontmedia/route-it",
-            "version": "dev-v4-dev",
-            "alias": "4.0",
-            "alias_normalized": "4.0.0.0"
-        },
-        {
-            "package": "bayfrontmedia/simple-pdo",
-            "version": "dev-v6-dev",
-            "alias": "6.0",
-            "alias_normalized": "6.0.0.0"
         }
     ],
     "minimum-stability": "stable",
@@ -3021,9 +3024,7 @@
         "bayfrontmedia/bones": 20,
         "bayfrontmedia/bones-service-api": 20,
         "bayfrontmedia/bones-service-orm": 20,
-        "bayfrontmedia/bones-service-rbac": 20,
-        "bayfrontmedia/route-it": 20,
-        "bayfrontmedia/simple-pdo": 20
+        "bayfrontmedia/bones-service-rbac": 20
     },
     "prefer-stable": false,
     "prefer-lowest": false,

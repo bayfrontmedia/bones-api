@@ -6,8 +6,10 @@ use Bayfront\Bones\Abstracts\EventSubscriber;
 use Bayfront\Bones\Application\Services\Events\EventSubscription;
 use Bayfront\Bones\Application\Services\Filters\FilterService;
 use Bayfront\Bones\Application\Utilities\App;
+use Bayfront\Bones\Exceptions\InvalidArgumentException;
 use Bayfront\Bones\Interfaces\EventSubscriberInterface;
 use Bayfront\BonesService\Api\Utilities\ApiRoutes;
+use Bayfront\RouteIt\RouteDefinitionException;
 use Bayfront\RouteIt\Router;
 
 /**
@@ -52,18 +54,25 @@ class RouterEvents extends EventSubscriber implements EventSubscriberInterface
      * see: https://github.com/bayfrontmedia/bones-service-api/blob/master/docs/setup.md#routes
      *
      * @return void
+     * @throws InvalidArgumentException
      */
     public function addRoutes(): void
     {
 
-        $this->router->setHost(App::getConfig('router.host'))
-            ->setRoutePrefix(App::getConfig('router.route_prefix')) // Unfiltered
-            ->addNamedRoute('/storage', 'storage')
-            ->setRoutePrefix($this->filter->doFilter('router.route_prefix', App::getConfig('router.route_prefix'))) // Filtered
-            ->addFallback('ANY', function () {
-                App::abort(404);
-            })
-            ->addRedirect('GET', '/', '/api/v1/server/status');
+        try {
+
+            $this->router->setHost(App::getConfig('router.host'))
+                ->setRoutePrefix(App::getConfig('router.route_prefix')) // Unfiltered
+                ->addNamedRoute('/storage', 'storage')
+                ->setRoutePrefix($this->filter->doFilter('router.route_prefix', App::getConfig('router.route_prefix'))) // Filtered
+                ->addFallback('ANY', function () {
+                    App::abort(404);
+                })
+                ->addRedirect('GET', '/', '/api/v1/server/status');
+
+        } catch (RouteDefinitionException $e) {
+            throw new InvalidArgumentException('Error defining routes: ' . $e->getMessage());
+        }
 
         ApiRoutes::define($this->router, '/api/v1');
 
