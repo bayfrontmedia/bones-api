@@ -15,7 +15,11 @@ return [
     'debug' => App::getEnv('APP_DEBUG'),
     'environment' => App::getEnv('APP_ENVIRONMENT'), // e.g.: "dev", "staging", "qa", "prod"
     'timezone' => App::getEnv('APP_TIMEZONE'), // See: https://www.php.net/manual/en/timezones.php
-    'migrations_table' => 'migrations', // Database table used for migrations
+    // Optional config values
+    'migrations_table' => 'migrations', // Name of the database migrations table
+    'trust_proxy_headers' => false, // Use proxy headers (e.g. X-Forwarded-For) to determine the client IP in maintenance mode
+    'hide_exception_messages' => false, // Hide messages of 5xx exceptions when not in debug mode
+    'throw_deprecations' => true, // Convert PHP deprecation notices into exceptions
     // Begin app-specific config
     'buckets_table' => 'buckets', // Buckets table name
     'logs_table' => 'logs', // Logs table name
