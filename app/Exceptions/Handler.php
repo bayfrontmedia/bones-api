@@ -11,6 +11,9 @@ use Throwable;
 
 /**
  * Exception Handler.
+ *
+ * Responsible for managing how the app responds to exceptions.
+ * When not in debug mode, the API service responds with an ErrorResource schema.
  */
 class Handler extends ExceptionHandler implements ExceptionHandlerInterface
 {

@@ -71,7 +71,10 @@ $container->setAlias('rbacService', 'Bayfront\BonesService\Rbac\RbacService');
 
 $container->set('Bayfront\LeakyBucket\AdapterInterface', function () use ($db) {
 
-    return new PDO($db->getCurrentConnection(), App::getConfig('app.buckets_table', 'api_buckets'));
+    /** @var string $buckets_table */
+    $buckets_table = App::getConfig('app.buckets_table', 'api_buckets');
+
+    return new PDO($db->getCurrentConnection(), $buckets_table);
 
 });
 
@@ -98,7 +101,10 @@ $container->setAlias('apiService', 'Bayfront\BonesService\Api\ApiService');
  * CreateLogsTable migration.
  */
 
-$pdoHandler = new PDOHandler($db->getCurrentConnection(), App::getConfig('app.logs_table', 'logs'));
+/** @var string $logs_table */
+$logs_table = App::getConfig('app.logs_table', 'logs');
+
+$pdoHandler = new PDOHandler($db->getCurrentConnection(), $logs_table);
 
 $container->set('Bayfront\MonologPDO\PDOHandler', $pdoHandler);
 

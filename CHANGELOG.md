@@ -13,6 +13,47 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities
 
+## [1.2.0] - 2026.12.22
+
+### Added
+
+- Tested up to PHP v8.5
+- Added optional Bones `v5.4` values to the app config file
+- Added `auth.password.tfa.excluded_domains`, `auth.otp.excluded_domains` and `user.impersonation` values to the API config file. 
+These are set to not change existing functionality
+- Added PHPUnit tests, PHPStan analysis and a GitHub Actions workflow
+- Added `.gitattributes` file
+
+### Changed
+
+- Updated to work with Bones `v5.4`
+- Updated the minimum PHP version to `8.2`, which was already required by Bones
+- Updated all dependencies
+- Replaced `user.unverified_expiration` with `user.unverified` in the API config file, as used by the API service. 
+Unverified users are not deleted unless `user.unverified.expiration` is defined
+- `deploy:app` console command ensures the Git target exists before entering maintenance mode
+- `deploy:app` console command can be run from any directory
+- GitHub Actions workflow ensures `composer.lock` can be installed on each supported PHP version
+- Updated documentation
+
+### Fixed
+
+- Fixed `deploy:app` console command continuing, and returning a successful exit code, when a step failed. 
+The deployment now stops, and remains in maintenance mode if already entered
+- Fixed `deploy:app` console command failing to update the cache when a cached class no longer exists
+- Fixed DigitalOcean deploy template entering maintenance mode before the logs table exists
+- Fixed deprecated constants when using `DB_SECURE_TRANSPORT` with PHP `8.5`
+- Fixed `delete-expired-buckets` scheduled job using a different default table name when `app.buckets_table` is not defined
+- Fixed `composer.lock` containing a dependency which required PHP `8.4`
+
+### Security
+
+- `deploy:app` console command escapes the target argument
+- Messages of 5xx exceptions are hidden when not in debug mode (see `app.hide_exception_messages`). 
+This does not affect the API service, which already hides messages with a `500` status code
+- Removed the `X-Application-Version` response header, which exposed the installed Bones version
+- `APP_KEY` and `DB_PASSWORD` are encrypted when using the DigitalOcean deploy template
+
 ## [1.1.0] - 2025.03.07
 
 ### Added

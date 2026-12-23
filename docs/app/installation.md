@@ -29,6 +29,8 @@ Rename `.env.example` to `.env` and update. ([See docs](https://github.com/bayfr
 Once Bones is installed, you can use the `php bones install:key` command to replace `SECURE_APP_KEY` with a valid key,
 or you can use the `php bones make:key` command to generate a key you can define manually.
 
+> **NOTE:** The database must exist and be accessible before using any `php bones` command.
+
 ## Configure the app
 
 Update all configuration files at `config/*.php` as needed. ([See configuration](configuration.md))
@@ -39,8 +41,8 @@ The web server must have write permissions to the `storage/app` directory.
 Typically, this is done by granting the `www-data` group ownership and write access:
 
 ```shell
-chgrp -R www-data /path/to/storage/app
-chmod -R 775 /path/to/storage/app
+mkdir -p storage/app/temp
+sudo chown -R www-data:www-data storage/app
 ```
 
 ## Database migration
@@ -71,7 +73,7 @@ If a cron job will be used to run the scheduled jobs, add a new entry to your cr
 * * * * * cd /path/to/your/app && php bones schedule:run >> /dev/null 2>&1
 
 # Path to PHP binary may need to be defined
-* * * * * /path/to/php/bin cd /path/to/your/app && php bones schedule:run >> /dev/null 2>&1
+* * * * * cd /path/to/your/app && /path/to/php/bin bones schedule:run >> /dev/null 2>&1
 ```
 
 ## Exception links
@@ -107,7 +109,7 @@ To deploy to DigitalOcean app platform:
 [![Deploy to DO](https://www.deploytodo.com/do-btn-blue.svg)](https://cloud.digitalocean.com/apps/new?repo=https://github.com/bayfrontmedia/bones-api/tree/master&refcode=7e41d0ac1ab5)
 
 When deploying to DigitalOcean, be sure to update the environment variables in `.do/deploy.template.yaml`
-and encrypt the `APP_KEY` and applicable `DB_*` values.
+as needed. The `APP_KEY` and `DB_PASSWORD` values will be encrypted.
 
 ## Assets
 

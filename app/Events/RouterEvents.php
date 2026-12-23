@@ -56,10 +56,19 @@ class RouterEvents extends EventSubscriber implements EventSubscriberInterface
     public function addRoutes(): void
     {
 
-        $this->router->setHost(App::getConfig('router.host'))
-            ->setRoutePrefix(App::getConfig('router.route_prefix')) // Unfiltered
+        /** @var string $host */
+        $host = App::getConfig('router.host');
+
+        /** @var string $route_prefix */
+        $route_prefix = App::getConfig('router.route_prefix');
+
+        /** @var string $filtered_prefix */
+        $filtered_prefix = $this->filter->doFilter('router.route_prefix', $route_prefix);
+
+        $this->router->setHost($host)
+            ->setRoutePrefix($route_prefix) // Unfiltered
             ->addNamedRoute('/storage', 'storage')
-            ->setRoutePrefix($this->filter->doFilter('router.route_prefix', App::getConfig('router.route_prefix'))) // Filtered
+            ->setRoutePrefix($filtered_prefix) // Filtered
             ->addFallback('ANY', function () {
                 App::abort(404);
             })

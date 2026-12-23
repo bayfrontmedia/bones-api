@@ -18,7 +18,7 @@ return [
     // Optional config values
     'migrations_table' => 'migrations', // Name of the database migrations table
     'trust_proxy_headers' => false, // Use proxy headers (e.g. X-Forwarded-For) to determine the client IP in maintenance mode
-    'hide_exception_messages' => false, // Hide messages of 5xx exceptions when not in debug mode
+    'hide_exception_messages' => true, // Hide messages of 5xx exceptions when not in debug mode
     'throw_deprecations' => true, // Convert PHP deprecation notices into exceptions
     // Begin app-specific config
     'buckets_table' => 'buckets', // Buckets table name

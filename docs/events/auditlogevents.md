@@ -7,11 +7,11 @@ Otherwise, the models listed in the `auditable_models` array will be audited.
 
 | Subscription (method)           | Event                    | Priority |
 |---------------------------------|--------------------------|----------|
-| [auditCreated](#auditcreated)   | `orm.oresource.created`  | 10       |
-| [auditUpdated](#auditupdated)   | `orm.oresource.updated`  | 10       |
-| [auditTrashed](#audittrashed)   | `orm.oresource.trashed`  | 10       |
-| [auditRestored](#auditrestored) | `orm.oresource.restored` | 10       |
-| [auditDeleted](#auditdeleted)   | `orm.oresource.deleted`  | 10       |
+| [auditCreated](#auditcreated)   | `orm.resource.created`   | 10       |
+| [auditUpdated](#auditupdated)   | `orm.resource.updated`   | 10       |
+| [auditTrashed](#audittrashed)   | `orm.resource.trashed`   | 10       |
+| [auditRestored](#auditrestored) | `orm.resource.restored`  | 10       |
+| [auditDeleted](#auditdeleted)   | `orm.resource.deleted`   | 10       |
 
 ## auditCreated
 

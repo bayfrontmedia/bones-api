@@ -13,6 +13,10 @@ use Symfony\Component\Console\Output\OutputInterface;
  * DeployApp Command.
  *
  * This console command is designed to help facilitate the app deployment process.
+ * It should be customized depending on the application and server configuration.
+ *
+ * If any step fails, the deployment stops and a non-zero exit code is returned.
+ * Bones stays in maintenance mode if it was already entered.
  */
 class DeployApp extends Command
 {
@@ -22,9 +26,28 @@ class DeployApp extends Command
      */
     protected function configure(): void
     {
+
         $this->setName('deploy:app')
             ->setDescription('Deploy application')
-            ->addArgument('target', InputArgument::REQUIRED, 'ie: origin/master (branch), v1.0.0 (tag), or commit hash');
+            ->addArgument('target', InputArgument::REQUIRED, 'e.g.: origin/master (branch), v1.0.0 (tag), or commit hash');
+    }
+
+    /**
+     * Run a shell command, stopping the deployment if it fails.
+     *
+     * @param string $command
+     * @return void
+     * @throws Exception
+     */
+    protected function runCommand(string $command): void
+    {
+
+        passthru($command, $exit_code);
+
+        if ($exit_code !== 0) {
+            throw new Exception('Deployment failed: command returned exit code ' . $exit_code . ' (' . $command . ')');
+        }
+
     }
 
     /**
@@ -38,7 +61,10 @@ class DeployApp extends Command
 
         $output->writeln('<info>Beginning deployment...</info>');
 
+        /** @var string $target */
         $target = $input->getArgument('target');
+
+        chdir(App::basePath()); // Commands are relative to the base path
 
         /*
          * |--------------------------------------------------------------------------
@@ -46,54 +72,70 @@ class DeployApp extends Command
          * |--------------------------------------------------------------------------
          */
 
+        // ------------------------- Fetch from Git -------------------------
+
+        // Ensure the target exists before taking the app offline
+
+        $output->writeln('<info>Fetching Git target: ' . $target . '...</info>');
+
+        $this->runCommand('git fetch --all');
+        $this->runCommand('git rev-parse --verify --quiet ' . escapeshellarg($target . '^{commit}'));
+
         // ------------------------- Take app offline -------------------------
 
         $output->writeln('<info>Putting Bones into maintenance mode...</info>');
 
-        shell_exec('php bones down --message="Update in progress. Check back in a few minutes."');
+        $this->runCommand('php bones down --message="Update in progress. Check back in a few minutes."');
 
-        // ------------------------- Pull from Git -------------------------
+        // ------------------------- Clear cache -------------------------
 
-        $output->writeln('<info>Pulling from Git target: ' . $target . '...</info>');
+        // The existing cache may reference classes which do not exist in the new version
 
-        shell_exec('git fetch --all');
-        shell_exec('git reset --hard ' . $target);
+        $output->writeln('<info>Clearing cache...</info>');
+
+        $this->runCommand('php bones cache:clear');
+
+        // ------------------------- Update from Git -------------------------
+
+        $output->writeln('<info>Updating to Git target: ' . $target . '...</info>');
+
+        $this->runCommand('git reset --hard ' . escapeshellarg($target));
 
         /*
          * Remove untracked files if desired (use caution)
          *
-         * $output->writeln('<info>Removing untracked files...</info');
-         * shell_exec('git clean -fd');
+         * $output->writeln('<info>Removing untracked files...</info>');
+         * $this->runCommand('git clean -fd');
          */
 
-        // -------------------------Install dependencies -------------------------
+        // ------------------------- Install dependencies -------------------------
 
         $output->writeln('<info>Installing dependencies...</info>');
 
-        shell_exec('composer install --no-dev --no-interaction --optimize-autoloader');
+        $this->runCommand('composer install --no-dev --no-interaction --optimize-autoloader');
 
         // ------------------------- Database migrations -------------------------
 
         $output->writeln('<info>Running database migrations...</info>');
-        shell_exec('php bones migrate:up --force');
+        $this->runCommand('php bones migrate:up --force');
 
         // ------------------------- (Re)cache resources -------------------------
 
         $output->writeln('<info>Caching resources...</info>');
 
-        shell_exec('php bones cache:save');
+        $this->runCommand('php bones cache:save');
 
         // ------------------------- Update permissions (if needed) -------------------------
 
         // $output->writeln('<info>Updating permissions...</info>');
-        // shell_exec('chgrp -R www-data ' . App::storagePath('/app'));
-        // shell_exec('chmod -R 775 ' . App::storagePath('/app'));
+        // $this->runCommand('chgrp -R www-data ' . App::storagePath('/app'));
+        // $this->runCommand('chmod -R 775 ' . App::storagePath('/app'));
 
         // ------------------------- Bring app online -------------------------
 
         $output->writeln('<info>Taking Bones out of maintenance mode...</info>');
 
-        shell_exec('php bones up');
+        $this->runCommand('php bones up');
 
         /*
          * |--------------------------------------------------------------------------

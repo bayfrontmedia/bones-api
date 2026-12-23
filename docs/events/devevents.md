@@ -1,6 +1,6 @@
 # Events: DevEvents
 
-Actions to perform when environment = `dev`.
+Actions to perform when the environment is `dev`.
 
 | Subscription (method)             | Event       | Priority |
 |-----------------------------------|-------------|----------|

@@ -1,4 +1,4 @@
-<?php
+<?php /** @noinspection PhpPluralMixedCanBeReplacedWithArrayInspection */
 
 namespace App\Events;
 
@@ -69,7 +69,7 @@ class AuditLogEvents extends EventSubscriber implements EventSubscriberInterface
     /**
      * Models to audit.
      *
-     * @var array
+     * @var array<int, class-string>
      */
     private array $auditable_models = [
         PermissionsModel::class,
@@ -92,8 +92,8 @@ class AuditLogEvents extends EventSubscriber implements EventSubscriberInterface
      * Sanitize resource for writing to logs.
      *
      * @param OrmResource $resource
-     * @param array $array
-     * @return array
+     * @param array<mixed> $array
+     * @return array<mixed>
      */
     private function sanitizeResource(OrmResource $resource, array $array): array
     {
@@ -122,19 +122,18 @@ class AuditLogEvents extends EventSubscriber implements EventSubscriberInterface
      * Filter omitted fields from log.
      *
      * @param OrmResource $resource
-     * @param array $array
-     * @return array
+     * @param array<mixed> $array
+     * @return array<mixed>
      */
     private function filterOmittedFields(OrmResource $resource, array $array): array
     {
 
         if (in_array(HasOmittedFields::class, Helpers::classUses($resource->getModelClassName()))) {
 
-            /** @var HasOmittedFields $model */
             $model = $resource->getModel();
 
             foreach ($array as $k => $v) {
-                if ($model->isOmittedField($k)) {
+                if (method_exists($model, 'isOmittedField') && $model->isOmittedField((string)$k)) {
                     $array[$k] = '****';
                 }
             }
@@ -172,7 +171,7 @@ class AuditLogEvents extends EventSubscriber implements EventSubscriberInterface
      *
      * @param OrmResource $resource
      * @param OrmResource $previous
-     * @param array $fields
+     * @param array<mixed> $fields
      * @return void
      * @throws ChannelNotFoundException
      */

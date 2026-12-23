@@ -8,7 +8,7 @@ Events which send messages.
 | [tfaCreated](#tfacreated)                               | `api.auth.password.tfa`           | 10       |
 | [userPasswordRequested](#userpasswordrequested)         | `api.user.password_request`       | 10       |
 | [userPasswordUpdated](#userpasswordupdated)             | `rbac.user.password.updated`      | 10       |
-| [userVerificationRequested](#userverificationrequested) | `api.user.verification.request`   | 10       |
+| [userVerificationRequested](#userverificationrequested) | `api.user.verification_request`   | 10       |
 | [userVerified](#userverified)                           | `rbac.user.verified`              | 10       |
 | [tenantInvitationCreated](#tenantinvitationcreated)     | `rbac.tenant.invitation.created`  | 10       |
 | [tenantInvitationAccepted](#tenantinvitationaccepted)   | `rbac.tenant.invitation.accepted` | 10       |

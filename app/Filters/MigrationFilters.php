@@ -1,4 +1,4 @@
-<?php
+<?php /** @noinspection PhpPluralMixedCanBeReplacedWithArrayInspection */
 
 namespace App\Filters;
 
@@ -45,8 +45,8 @@ class MigrationFilters extends FilterSubscriber implements FilterSubscriberInter
     /**
      * Add migration for buckets table.
      *
-     * @param array $array
-     * @return array
+     * @param array<mixed> $array
+     * @return array<mixed>
      */
     public function createBucketsTable(array $array): array
     {
@@ -64,8 +64,8 @@ class MigrationFilters extends FilterSubscriber implements FilterSubscriberInter
     /**
      * Add migration for logs table.
      *
-     * @param array $array
-     * @return array
+     * @param array<mixed> $array
+     * @return array<mixed>
      */
     public function createLogsTable(array $array): array
     {

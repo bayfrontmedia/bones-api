@@ -14,7 +14,7 @@ System events which are logged.
 | [logUserPasswordFail](#loguserpasswordfail)                       | `api.user.password.fail`             | 10       |
 | [logUserPasswordRequestFail](#loguserpasswordrequestfail)         | `api.user.password_request.fail`     | 10       |
 | [logUserVerificationRequestFail](#loguserverificationrequestfail) | `api.user.verification_request.fail` | 10       |
-| [logUserVerificationFail](#loguserverificationfail)               | `aapi.user.verification.fail`        | 10       |
+| [logUserVerificationFail](#loguserverificationfail)               | `api.user.verification.fail`         | 10       |
 | [logAuthSuccess](#logauthsuccess)                                 | `api.auth.success`                   | 5        |
 | [addUserToLogs](#addusertologs)                                   | `api.controller.private`             | 5        |
 | [logBonesDown](#logbonesdown)                                     | `bones.down`                         | 10       |
