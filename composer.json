@@ -32,7 +32,7 @@
     "bayfrontmedia/bones": "^5.4",
     "bayfrontmedia/bones-service-api": "^1.9.3",
     "bayfrontmedia/bones-service-orm": "^1.8",
-    "bayfrontmedia/bones-service-rbac": "^1.7.1",
+    "bayfrontmedia/bones-service-rbac": "^1.7.2",
     "bayfrontmedia/leaky-bucket": "^2.4",
     "bayfrontmedia/monolog-pdo": "^1.2",
     "bayfrontmedia/multi-logger": "^1.3",
