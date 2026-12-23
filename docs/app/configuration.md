@@ -1,6 +1,6 @@
 # Configuration
 
-The configuration files are located at `/confg`.
+The configuration files are located at `/config`.
 
 - [API](#api)
 - [App](#app)
@@ -16,7 +16,8 @@ The `api.php` file includes configuration required by [bones-service-api](https:
 
 ## App
 
-The `app.php` file includes [configuration required by Bones](https://github.com/bayfrontmedia/bones/blob/master/docs/usage/config.md).
+The `app.php` file includes [configuration required by Bones](https://github.com/bayfrontmedia/bones/blob/master/docs/usage/config.md),
+and its optional values. These are set to their default value, except for `hide_exception_messages`, which is `true`.
 
 In addition, the following configuration keys are added:
 

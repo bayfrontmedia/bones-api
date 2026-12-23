@@ -18,4 +18,4 @@
 - [Models](app/models.md)
 - [Resources](app/resources.md)
 - [Services](app/services.md)
-- [Utilities](app/utilties.md)
+- [Utilities](app/utilities.md)

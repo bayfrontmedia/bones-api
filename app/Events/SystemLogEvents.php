@@ -1,4 +1,4 @@
-<?php
+<?php /** @noinspection PhpPluralMixedCanBeReplacedWithArrayInspection */
 
 namespace App\Events;
 
@@ -14,6 +14,7 @@ use Bayfront\HttpRequest\Request;
 use Bayfront\HttpResponse\Response;
 use Bayfront\MultiLogger\Exceptions\ChannelNotFoundException;
 use Bayfront\MultiLogger\Log;
+use Monolog\LogRecord;
 use Throwable;
 
 /**
@@ -75,14 +76,14 @@ class SystemLogEvents extends EventSubscriber implements EventSubscriberInterfac
 
             $logger = $this->log->getChannel($channel);
 
-            $logger->pushProcessor(function ($record) {
+            $logger->pushProcessor(function (LogRecord $record): LogRecord {
 
-                $record['extra']['time'] = date('Y-m-d\TH:i:s.vP');
-                $record['extra']['app']['env'] = App::environment();
-                $record['extra']['api']['version'] = App::getConfig('api.version');
+                $record->extra['time'] = date('Y-m-d\TH:i:s.vP');
+                $record->extra['app'] = ['env' => App::environment()];
+                $record->extra['api'] = ['version' => App::getConfig('api.version')];
 
                 if (Constants::isDefined('REQUEST_ID')) {
-                    $record['extra']['request']['id'] = Constants::get('REQUEST_ID');
+                    $record->extra['request'] = array_merge((array)($record->extra['request'] ?? []), ['id' => Constants::get('REQUEST_ID')]);
                 }
 
                 return $record;
@@ -108,13 +109,15 @@ class SystemLogEvents extends EventSubscriber implements EventSubscriberInterfac
 
             $logger = $this->log->getChannel($channel);
 
-            $logger->pushProcessor(function ($record) {
+            $logger->pushProcessor(function (LogRecord $record): LogRecord {
 
-                $record['extra']['request']['method'] = Request::getMethod();
-                $record['extra']['request']['path'] = Request::getRequest(Request::PART_PATH);
-                $record['extra']['request']['query'] = Request::getRequest(Request::PART_QUERY_STRING);
-                $record['extra']['request']['ip'] = Request::getIp();
-                $record['extra']['request']['user_agent'] = Request::getUserAgent();
+                $record->extra['request'] = array_merge((array)($record->extra['request'] ?? []), [
+                    'method' => Request::getMethod(),
+                    'path' => Request::getRequest(Request::PART_PATH),
+                    'query' => Request::getRequest(Request::PART_QUERY_STRING),
+                    'ip' => Request::getIp(),
+                    'user_agent' => Request::getUserAgent()
+                ]);
 
                 return $record;
 
@@ -255,10 +258,10 @@ class SystemLogEvents extends EventSubscriber implements EventSubscriberInterfac
 
             $logger = $this->log->getChannel($channel);
 
-            $logger->pushProcessor(function ($record) {
+            $logger->pushProcessor(function (LogRecord $record): LogRecord {
 
                 if ($this->user instanceof User) {
-                    $record['extra']['user']['id'] = $this->user->getId();
+                    $record->extra['user'] = ['id' => $this->user->getId()];
                 }
 
                 return $record;
@@ -297,7 +300,7 @@ class SystemLogEvents extends EventSubscriber implements EventSubscriberInterfac
     /**
      * Log Bones down.
      *
-     * @param array $json
+     * @param array<mixed> $json
      * @return void
      */
     public function logBonesDown(array $json): void
@@ -358,7 +361,10 @@ class SystemLogEvents extends EventSubscriber implements EventSubscriberInterfac
 
         $elapsed = floatval(App::getElapsedTime());
 
-        if ($elapsed > floatval(App::getConfig('app.slow_response_duration', 1))) {
+        /** @var float|int|string $duration */
+        $duration = App::getConfig('app.slow_response_duration', 1);
+
+        if ($elapsed > floatval($duration)) {
 
             $this->log->warning('Slow API response', [
                 'response' => [

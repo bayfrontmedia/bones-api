@@ -56,7 +56,8 @@ class ScheduledJobs extends EventSubscriber implements EventSubscriberInterface
 
         $this->scheduler->call('delete-expired-buckets', function () {
 
-            $buckets_table = App::getConfig('app.buckets_table', 'buckets');
+            /** @var string $buckets_table */
+            $buckets_table = App::getConfig('app.buckets_table', 'api_buckets');
             $this->db->query("DELETE FROM $buckets_table WHERE updated_at < DATE_SUB(NOW(), INTERVAL 60 MINUTE)");
 
             $this->log->info('Deleted expired buckets', [

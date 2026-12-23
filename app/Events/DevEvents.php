@@ -10,7 +10,7 @@ use Bayfront\HttpResponse\Response;
 use Bayfront\MultiLogger\Log;
 
 /**
- * Actions to perform when environment = "dev".
+ * Actions to perform when the environment is "dev".
  */
 class DevEvents extends EventSubscriber implements EventSubscriberInterface
 {

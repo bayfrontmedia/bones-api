@@ -55,7 +55,8 @@ return [
         'password' => [ // Authenticate with email + password
             'enabled' => true,
             'tfa' => [
-                'enabled' => !(App::environment() === App::ENV_DEV),
+                'enabled' => App::environment() !== App::ENV_DEV,
+                'excluded_domains' => [], // Domains to exclude from TFA requirement (e.g. "example.com")
                 'wait' => 3, // Wait time (in minutes) to wait before creating a new TFA, or 0 to disable
                 'duration' => 15, // Validity duration (in minutes), 0 for unlimited
                 'length' => 6, // Value length
@@ -63,7 +64,8 @@ return [
             ],
         ],
         'otp' => [ // Authenticate with email + OTP
-            'enabled' => true,
+            'enabled' => App::environment() !== App::ENV_DEV,
+            'excluded_domains' => [], // Domains to exclude from OTP requirement (e.g. "example.com")
             'wait' => 3, // Wait time (in minutes) to wait before creating a new TFA, or 0 to disable
             'duration' => 15, // Validity duration (in minutes), 0 for unlimited
             'length' => 6, // Value length
@@ -91,7 +93,10 @@ return [
     'user' => [
         'allow_register' => false, // Allow public user registration?
         'allow_delete' => true, // Allow users to delete their own accounts?
-        'unverified_expiration' => 10080, // If RBAC users require verification, duration before unverified users are deleted (in minutes), 0 for unlimited: 10080 = 7 days
+        'impersonation' => [
+            'enabled' => false, // Enable user impersonation?
+            'admin_only' => true, // Only admins can impersonate?
+        ],
         'password_request' => [ // Password reset request
             'enabled' => true,
             'wait' => 3,
@@ -99,8 +104,12 @@ return [
             'length' => 36,
             'type' => RbacService::TOTP_TYPE_ALPHANUMERIC,
         ],
+        'unverified' => [
+            'expiration' => 10080, // If RBAC users require verification, duration before unverified users are deleted (in minutes), 0 to disable: 10080 = 7 days
+            'new_only' => true, // Remove only new unverified users? When false, all unverified users will be eligible for deletion
+        ],
         'verification' => [ // User email verification
-            'enabled' => true,
+            'enabled' => App::environment() !== App::ENV_DEV,
             'wait' => 3,
             'duration' => 1440,
             'length' => 36,
