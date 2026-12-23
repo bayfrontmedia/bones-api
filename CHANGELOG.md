@@ -30,7 +30,8 @@ These are set to not change existing functionality
 - Updated the minimum PHP version to `8.2`, which was already required by Bones
 - Updated all dependencies
 - Replaced `user.unverified_expiration` with `user.unverified` in the API config file, as used by the API service. 
-Unverified users are not deleted unless `user.unverified.expiration` is defined
+Unverified users are deleted after 7 days. Set `user.unverified.expiration` to `0` to disable
+- Disabled `auth.otp` and `user.verification` in the API config file when the environment is `dev`
 - `deploy:app` console command ensures the Git target exists before entering maintenance mode
 - `deploy:app` console command can be run from any directory
 - GitHub Actions workflow ensures `composer.lock` can be installed on each supported PHP version
@@ -41,7 +42,7 @@ Unverified users are not deleted unless `user.unverified.expiration` is defined
 - Fixed `deploy:app` console command continuing, and returning a successful exit code, when a step failed. 
 The deployment now stops, and remains in maintenance mode if already entered
 - Fixed `deploy:app` console command failing to update the cache when a cached class no longer exists
-- Fixed DigitalOcean deploy template entering maintenance mode before the logs table exists
+- Fixed DigitalOcean deploy template failing on first deployment, by removing unnecessary maintenance mode commands from the build
 - Fixed deprecated constants when using `DB_SECURE_TRANSPORT` with PHP `8.5`
 - Fixed `delete-expired-buckets` scheduled job using a different default table name when `app.buckets_table` is not defined
 - Fixed `composer.lock` containing a dependency which required PHP `8.4`

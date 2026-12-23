@@ -105,7 +105,7 @@ return [
             'type' => RbacService::TOTP_TYPE_ALPHANUMERIC,
         ],
         'unverified' => [
-            'expiration' => 10080, // If RBAC users require verification, duration before unverified users are deleted, 0 to disable
+            'expiration' => 10080, // If RBAC users require verification, duration before unverified users are deleted (in minutes), 0 to disable: 10080 = 7 days
             'new_only' => true, // Remove only new unverified users? When false, all unverified users will be eligible for deletion
         ],
         'verification' => [ // User email verification
