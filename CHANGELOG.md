@@ -13,6 +13,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities
 
+## [1.2.2] - 2026.12.22
+
+### Fixed
+
+- Fixed `composer.lock` requiring PHP `8.4`, which prevented `v1.2.1` from being installed with PHP `8.2` and `8.3`
+
 ## [1.2.1] - 2026.12.22
 
 ### Changed
