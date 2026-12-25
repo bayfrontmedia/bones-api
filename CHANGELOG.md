@@ -13,6 +13,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities
 
+## [1.3.0] - 2026.12.25
+
+### Changed
+
+- Updated to work with Bones `v5.5`
+
 ## [1.2.2] - 2026.12.22
 
 ### Fixed

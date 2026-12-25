@@ -78,6 +78,58 @@ class HttpTest extends AppTestCase
 
     }
 
+    /**
+     * Forwarded headers can be set by any client, so they must only be used when sent by a trusted proxy.
+     */
+    public function testMaintenanceModeAllowListOnlyTrustsConfiguredProxies(): void
+    {
+
+        $this->setEnv('APP_DEBUG', 'false');
+
+        $this->assertSame(0, $this->runCli(['down', '--allow=1.1.1.1'])['code']);
+
+        $path = '/api/v1/server/status';
+        $forwarded = ['HTTP_X_FORWARDED_FOR' => '1.1.1.1'];
+
+        // No trusted proxies (default)
+
+        $this->assertStringContainsString('"status":"OK"', $this->runHttp($path, ['REMOTE_ADDR' => '1.1.1.1'])['output']);
+        $this->assertStringContainsString('"status":503', $this->runHttp($path, $forwarded)['output']);
+
+        // Trusted proxy
+
+        $this->setConfig('app', ['request' => ['trusted_proxies' => ['10.0.0.0/8']]]);
+
+        $this->assertStringContainsString('"status":"OK"', $this->runHttp($path, $forwarded)['output']);
+        $this->assertStringContainsString('"status":503', $this->runHttp($path, $forwarded + ['REMOTE_ADDR' => '2.2.2.2'])['output']);
+
+    }
+
+    /**
+     * HTTPS is required in production, so a proxy which terminates HTTPS must be trusted.
+     */
+    public function testForwardedHttpsRequiresTrustedProxy(): void
+    {
+
+        $this->setEnv('APP_DEBUG', 'false');
+        $this->setEnv('APP_ENVIRONMENT', 'prod');
+
+        $this->setConfig('api', ['rate_limit' => ['public' => 0]]); // Rate limits require a MySQL database
+
+        $path = '/api/v1/server/status';
+        $forwarded = [
+            'HTTP_X_FORWARDED_FOR' => '1.1.1.1',
+            'HTTP_X_FORWARDED_PROTO' => 'https'
+        ];
+
+        $this->assertStringContainsString('"status":406', $this->runHttp($path, $forwarded)['output']);
+
+        $this->setConfig('app', ['request' => ['trusted_proxies' => ['10.0.0.0/8']]]);
+
+        $this->assertStringContainsString('"status":"OK"', $this->runHttp($path, $forwarded)['output']);
+
+    }
+
     public function testRequestIsLogged(): void
     {
 
