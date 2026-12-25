@@ -94,17 +94,18 @@ abstract class AppTestCase extends TestCase
     }
 
     /**
+     * @param array<string, string> $env
      * @return array{code: int, output: string}
      */
-    protected function runHttp(string $path = '/'): array
+    protected function runHttp(string $path = '/', array $env = []): array
     {
-        return $this->runFile('/public/index.php', [], [
+        return $this->runFile('/public/index.php', [], array_merge([
             'REQUEST_METHOD' => 'GET',
             'HTTP_HOST' => 'localhost',
             'HTTP_ACCEPT' => 'application/json',
             'REQUEST_URI' => $path,
             'REMOTE_ADDR' => '10.0.0.1'
-        ]);
+        ], $env));
     }
 
     /**
@@ -123,6 +124,23 @@ abstract class AppTestCase extends TestCase
     protected function setEnv(string $key, string $value): void
     {
         $this->writeFile($this->dir . '/.env', (string)preg_replace('/^' . $key . '=.*$/m', addcslashes($key . '=' . $value, '\\$'), $this->readFile($this->dir . '/.env')));
+    }
+
+    /**
+     * Override values of a config file.
+     *
+     * @param array<string, mixed> $values
+     */
+    protected function setConfig(string $name, array $values): void
+    {
+
+        $file = $this->dir . '/config/' . $name . '.php';
+        $original = $this->dir . '/config-' . bin2hex(random_bytes(6)) . '.php';
+
+        rename($file, $original);
+
+        $this->writeFile($file, '<?php return array_replace_recursive(require ' . var_export($original, true) . ', ' . var_export($values, true) . ');');
+
     }
 
     protected function readFile(string $file): string

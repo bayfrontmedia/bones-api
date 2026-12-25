@@ -29,7 +29,7 @@
   "require": {
     "php": "^8.2",
     "ext-pdo": "*",
-    "bayfrontmedia/bones": "^5.4",
+    "bayfrontmedia/bones": "^5.5",
     "bayfrontmedia/bones-service-api": "^1.9.3",
     "bayfrontmedia/bones-service-orm": "^1.8",
     "bayfrontmedia/bones-service-rbac": "^1.7.2",

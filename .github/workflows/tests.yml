@@ -23,7 +23,29 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           coverage: none
-      - run: composer install --no-interaction --no-progress --prefer-dist # Ensure composer.lock supports this PHP version
-      - run: composer update --no-interaction --no-progress --prefer-dist
+      - name: Get Composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: composer-${{ matrix.php }}-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-${{ matrix.php }}-
+      - name: Install locked dependencies # Ensure composer.lock supports this PHP version
+        run: | # Retry, as downloads may be rate limited by GitHub
+          for delay in 30 60 120; do
+            composer install --no-interaction --no-progress --prefer-dist && exit 0
+            echo "Retrying in $delay seconds"
+            sleep "$delay"
+          done
+          composer install --no-interaction --no-progress --prefer-dist
+      - name: Update dependencies
+        run: | # Retry, as downloads may be rate limited by GitHub
+          for delay in 30 60 120; do
+            composer update --no-interaction --no-progress --prefer-dist && exit 0
+            echo "Retrying in $delay seconds"
+            sleep "$delay"
+          done
+          composer update --no-interaction --no-progress --prefer-dist
       - run: composer analyse
       - run: composer test
